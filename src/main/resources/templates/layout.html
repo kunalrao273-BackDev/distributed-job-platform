@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <script th:src="@{/js/utils.js}"></script>
+</head>
+<body>
+
+<!-- ============================================
+     SIDEBAR FRAGMENT
+     th:fragment="sidebar" takes a parameter 'active'
+     to highlight the current page's nav link
+     ============================================ -->
+<div th:fragment="sidebar(active)" class="sidebar">
+    <div class="sidebar-brand">
+        <div class="sidebar-brand-mark">DJ</div>
+        <div>
+            <div class="sidebar-brand-text">JobPlatform</div>
+            <div class="sidebar-brand-sub">Ops Console</div>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a th:href="@{/dashboard}" class="sidebar-link" th:classappend="${active == 'dashboard'} ? 'active' : ''">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            Dashboard
+        </a>
+        <a th:href="@{/jobs}" class="sidebar-link" th:classappend="${active == 'jobs'} ? 'active' : ''">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            Jobs
+        </a>
+        <a th:href="@{/workers}" class="sidebar-link" th:classappend="${active == 'workers'} ? 'active' : ''">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>
+            Workers
+        </a>
+        <a th:href="@{/dlq}" class="sidebar-link" th:classappend="${active == 'dlq'} ? 'active' : ''">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+            Dead Letter Queue
+        </a>
+        <a th:href="@{/chain}" class="sidebar-link" th:classappend="${active == 'chain'} ? 'active' : ''">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.07 0l1.93-1.93a5 5 0 00-7.07-7.07L10.5 5.5"/><path d="M14 11a5 5 0 00-7.07 0l-1.93 1.93a5 5 0 007.07 7.07L13.5 18.5"/></svg>
+            Job Chains
+        </a>
+        <a th:href="@{/analytics}" class="sidebar-link" th:classappend="${active == 'analytics'} ? 'active' : ''">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+            Analytics
+        </a>
+        <a th:href="@{/tenants}" class="sidebar-link" th:classappend="${active == 'tenants'} ? 'active' : ''">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Tenants
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="sidebar-health">
+            <span class="pulse-dot"></span>
+            System operational
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     TOPBAR FRAGMENT
+     th:fragment="topbar" takes a parameter 'title'
+     ============================================ -->
+<div th:fragment="topbar(title)" class="topbar">
+    <div class="topbar-title" th:text="${title}">Page Title</div>
+    <div class="topbar-meta">
+        <span class="topbar-meta-item"><span class="pulse-dot"></span> Live</span>
+        <span class="topbar-meta-item" id="clock"></span>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Workers · JobPlatform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/workers.css}">
+    <script th:src="@{/js/utils.js}"></script>
+</head>
+<body>
+
+<div class="app-shell">
+    <div th:replace="~{layout :: sidebar('workers')}"></div>
+
+    <div class="main-column">
+        <div th:replace="~{layout :: topbar('Workers')}"></div>
+
+        <div class="main-content">
+
+            <div class="section">
+                <div class="grid grid-4">
+                    <div class="stat-card">
+                        <div class="stat-card-label">Alive</div>
+                        <div class="stat-card-value" id="stat-alive">—</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-label">Dead</div>
+                        <div class="stat-card-value" id="stat-dead">—</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-label">Jobs Processed</div>
+                        <div class="stat-card-value" id="stat-processed">—</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-label">Jobs Failed</div>
+                        <div class="stat-card-value" id="stat-failed">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-title" style="margin-bottom:0;">All Workers</div>
+            <div class="workers-grid" id="workers-grid"></div>
+
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/workers.js}"></script>
+</body>
+</html>

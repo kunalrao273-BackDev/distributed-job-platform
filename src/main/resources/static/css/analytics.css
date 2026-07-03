@@ -1,0 +1,113 @@
+.analytics-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 16px;
+}
+
+@media (max-width: 1000px) {
+  .charts-grid { grid-template-columns: 1fr; }
+}
+
+.chart-card {
+  height: 320px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-canvas-wrap {
+ min-height: 0;
+  flex: 1;
+  position: relative;
+}
+.stat-card {
+  transition: border-color 0.3s ease;
+  position: relative;
+}
+
+.stat-card-good { border-color: var(--success); }
+.stat-card-warn { border-color: var(--warning); }
+.stat-card-bad { border-color: var(--danger); }
+
+.stat-card-delta {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  min-height: 14px;
+}
+
+.delta-up { color: var(--success); }
+.delta-down { color: var(--danger); }
+
+.live-pulse-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.live-pulse-badge .pulse-dot.flash {
+  animation: pulse 0.8s ease;
+}
+
+.type-breakdown-card {
+  margin-top: 16px;
+}
+
+.type-row {
+  display: grid;
+  grid-template-columns: 200px 1fr 50px 40px;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 4px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.type-row:hover {
+  background: var(--surface-raised);
+}
+
+.type-row-active {
+  background: var(--accent-dim);
+}
+
+.type-row-name {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.type-row-bar-track {
+  height: 6px;
+  background: var(--surface-raised);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.type-row-bar-fill {
+  height: 100%;
+  background: var(--success);
+  border-radius: 3px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.type-row-rate {
+  font-size: 12px;
+  text-align: right;
+}
+
+.type-row-count {
+  font-size: 11px;
+  text-align: right;
+}
+
+@media (max-width: 700px) {
+  .type-row { grid-template-columns: 120px 1fr 40px 30px; }
+}

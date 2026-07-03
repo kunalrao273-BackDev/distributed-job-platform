@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard · JobPlatform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <script th:src="@{/js/utils.js}"></script>
+</head>
+<body>
+
+<div class="app-shell">
+    <div th:replace="~{layout :: sidebar('dashboard')}"></div>
+
+    <div class="main-column">
+        <div th:replace="~{layout :: topbar('Dashboard')}"></div>
+
+        <div class="main-content">
+
+            <!-- Top stat row -->
+            <div class="section">
+                <div class="grid grid-4">
+                    <div class="stat-card">
+                        <div class="stat-card-label">Queue Depth</div>
+                        <div class="stat-card-value" id="stat-total-depth">—</div>
+                        <div class="stat-card-sub">jobs waiting</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-label">Workers Alive</div>
+                        <div class="stat-card-value" id="stat-workers-alive">—</div>
+                        <div class="stat-card-sub" id="stat-workers-busy">—</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-label">Jobs Processed</div>
+                        <div class="stat-card-value" id="stat-total-processed">—</div>
+                        <div class="stat-card-sub">across all workers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-label">Dead Letter Queue</div>
+                        <div class="stat-card-value" id="stat-dlq-count">—</div>
+                        <div class="stat-card-sub">awaiting review</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Queue depth + quick actions -->
+            <div class="section">
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-title">Queue Depth by Priority</div>
+                        <div id="queue-bars"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Quick Actions</div>
+                        <div class="quick-action-grid">
+                            <a th:href="@{/jobs}" class="quick-action">
+                                <span class="quick-action-label">View Jobs</span>
+                                <span class="quick-action-desc">Browse all submitted jobs</span>
+                            </a>
+                            <a th:href="@{/workers}" class="quick-action">
+                                <span class="quick-action-label">Worker Status</span>
+                                <span class="quick-action-desc">Live heartbeat & load</span>
+                            </a>
+                            <a th:href="@{/dlq}" class="quick-action">
+                                <span class="quick-action-label">Dead Letter Queue</span>
+                                <span class="quick-action-desc">Requeue failed jobs</span>
+                            </a>
+                            <a th:href="@{/chain}" class="quick-action">
+                                <span class="quick-action-label">Job Chains</span>
+                                <span class="quick-action-desc">Build a workflow</span>
+                            </a>
+                            <a th:href="@{/analytics}" class="quick-action">
+                                <span class="quick-action-label">Analytics</span>
+                                <span class="quick-action-desc">Success rate & throughput</span>
+                            </a>
+                            <a th:href="@{/tenants}" class="quick-action">
+                                <span class="quick-action-label">Tenants</span>
+                                <span class="quick-action-desc">Manage API keys</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/dashboard.js}"></script>
+</body>
+</html>

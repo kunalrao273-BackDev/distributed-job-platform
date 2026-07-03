@@ -1,0 +1,86 @@
+.chain-step-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+}
+
+.chain-step-number {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  color: var(--accent-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.chain-step-fields {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 10px;
+  flex: 1;
+}
+
+.chain-name-row {
+  margin-bottom: 16px;
+}
+
+.chain-card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.chain-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chain-card-name {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.chain-card-progress {
+  font-size: 11.5px;
+  margin-top: 6px;
+}
+
+.chain-steps-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.2s ease;
+}
+
+.chain-steps-detail.expanded {
+  max-height: 300px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.chain-step-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  padding: 6px 0;
+  color: var(--text-muted);
+}
+
+@media (max-width: 800px) {
+  .chain-step-fields { grid-template-columns: 1fr; }
+}

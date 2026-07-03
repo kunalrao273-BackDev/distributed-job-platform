@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Detail · JobPlatform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/job-detail.css}">
+    <script th:src="@{/js/utils.js}"></script>
+</head>
+<body>
+
+<div class="app-shell">
+    <div th:replace="~{layout :: sidebar('jobs')}"></div>
+
+    <div class="main-column">
+        <div th:replace="~{layout :: topbar('Job Detail')}"></div>
+
+        <div class="main-content">
+
+            <a th:href="@{/jobs}" class="text-muted" style="font-size:12.5px; display:inline-block; margin-bottom:14px;">← Back to jobs</a>
+
+            <div class="card" id="job-header">
+                <div class="text-dim">Loading...</div>
+            </div>
+
+            <div class="detail-grid">
+                <div class="card">
+                    <div class="card-title">Live Activity</div>
+                    <div class="terminal" id="live-terminal"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Audit Trail</div>
+                    <div id="audit-timeline"></div>
+                </div>
+            </div>
+
+            <div class="card" id="result-card" style="display:none; margin-top:16px;">
+                <div class="card-title" style="display:flex; justify-content:space-between; align-items:center;">
+                    <span>Result</span>
+                    <a id="result-download" class="btn btn-sm" style="display:none;" href="#">Download file</a>
+                </div>
+                <pre class="result-pre" id="result-data"></pre>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/job-detail.js}"></script>
+</body>
+</html>

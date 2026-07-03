@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tenants · JobPlatform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/jobs.css}">
+    <link rel="stylesheet" th:href="@{/css/tenants.css}">
+    <script th:src="@{/js/utils.js}"></script>
+</head>
+<body>
+
+<div class="app-shell">
+    <div th:replace="~{layout :: sidebar('tenants')}"></div>
+
+    <div class="main-column">
+        <div th:replace="~{layout :: topbar('Tenants')}"></div>
+
+        <div class="main-content">
+
+            <div class="card" style="margin-bottom:20px;">
+                <div class="card-title">Create Tenant</div>
+                <div class="create-tenant-form">
+                    <input type="text" id="new-tenant-name" class="form-input" placeholder="Tenant name">
+                    <input type="email" id="new-tenant-email" class="form-input" placeholder="Contact email">
+                    <button id="create-tenant-btn" class="btn btn-primary">Create</button>
+                </div>
+                <div id="create-tenant-result" class="quick-submit-result"></div>
+            </div>
+
+            <div class="card-title" style="margin-bottom:0;">All Tenants</div>
+            <div id="tenants-list" style="margin-top:10px;"></div>
+
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/tenants.js}"></script>
+</body>
+</html>

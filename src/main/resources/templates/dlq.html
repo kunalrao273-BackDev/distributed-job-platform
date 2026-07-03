@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dead Letter Queue · JobPlatform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/dlq.css}">
+    <script th:src="@{/js/utils.js}"></script>
+</head>
+<body>
+
+<div class="app-shell">
+    <div th:replace="~{layout :: sidebar('dlq')}"></div>
+
+    <div class="main-column">
+        <div th:replace="~{layout :: topbar('Dead Letter Queue')}"></div>
+
+        <div class="main-content">
+
+            <div class="section">
+                <div class="grid grid-4">
+                    <div class="stat-card">
+                        <div class="stat-card-label">Entries Shown</div>
+                        <div class="stat-card-value" id="stat-dlq-total">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dlq-toolbar">
+                <div class="card-title" style="margin-bottom:0;">Failed Jobs</div>
+                <label class="toggle-row">
+                    <input type="checkbox" id="toggle-requeued">
+                    Show already-requeued entries
+                </label>
+            </div>
+
+            <div class="card" style="padding:0;">
+                <table class="data-table" id="dlq-table">
+                    <thead>
+                    <tr>
+                        <th>Job ID</th>
+                        <th>Type</th>
+                        <th>Attempts</th>
+                        <th>Failure Reason</th>
+                        <th>Moved to DLQ</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody id="dlq-table-body"></tbody>
+                </table>
+                <div id="empty-state" class="empty-state" style="display:none;">
+                    <div class="empty-state-title">Dead letter queue is empty</div>
+                    <div class="empty-state-sub">Jobs that exhaust all retries will appear here.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/dlq.js}"></script>
+</body>
+</html>

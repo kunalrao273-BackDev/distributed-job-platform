@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Jobs · JobPlatform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/jobs.css}">
+    <script th:src="@{/js/utils.js}"></script>
+</head>
+<body>
+
+<div class="app-shell">
+    <div th:replace="~{layout :: sidebar('jobs')}"></div>
+
+    <div class="main-column">
+        <div th:replace="~{layout :: topbar('Jobs')}"></div>
+
+        <div class="main-content">
+
+            <div class="card quick-submit-card">
+                <div class="card-title">Submit a Job</div>
+                <div class="quick-submit-row">
+                    <select id="quick-job-type" class="form-select">
+                        <option value="SEND_EMAIL">SEND_EMAIL</option>
+                        <option value="DISCORD_ALERT">DISCORD_ALERT</option>
+                        <option value="QR_CODE_GENERATOR">QR_CODE_GENERATOR</option>
+                        <option value="FILE_COMPRESSION">FILE_COMPRESSION</option>
+                        <option value="DATA_EXPORT">DATA_EXPORT</option>
+                        <option value="DATABASE_CLEANUP">DATABASE_CLEANUP</option>
+                        <option value="THUMBNAIL_GENERATOR">THUMBNAIL_GENERATOR</option>
+                        <option value="IMAGE_PROCESSING">IMAGE_PROCESSING</option>
+                        <option value="EXCEL_REPORT_GENERATOR">EXCEL_REPORT_GENERATOR</option>
+                        <option value="CSV_DATA_IMPORT">CSV_DATA_IMPORT</option>
+                        <option value="JSON_TO_EXCEL_CONVERTER">JSON_TO_EXCEL_CONVERTER</option>
+                        <option value="WEB_SCRAPER">WEB_SCRAPER</option>
+                        <option value="HEALTH_CHECK_MONITOR">HEALTH_CHECK_MONITOR</option>
+                        <option value="PDF_INSIGHT_EXTRACTION">PDF_INSIGHT_EXTRACTION</option>
+                        <option value="TEXT_SUMMARIZER">TEXT_SUMMARIZER</option>
+                    </select>
+                    <select id="quick-job-priority" class="form-select">
+                        <option value="LOW">LOW</option>
+                        <option value="MEDIUM" selected>MEDIUM</option>
+                        <option value="HIGH">HIGH</option>
+                        <option value="CRITICAL">CRITICAL</option>
+                    </select>
+                    <input id="quick-job-payload" class="form-input" placeholder='{"key":"value"}' value='{"content":"hello","size":200}'>
+                    <button id="quick-submit-btn" class="btn btn-primary">Submit</button>
+                </div>
+                <div id="quick-submit-result" class="quick-submit-result"></div>
+            </div>
+
+            <div class="jobs-toolbar">
+                <div class="filter-pills">
+                    <span class="filter-pill active" data-status="ALL">All</span>
+                    <span class="filter-pill" data-status="QUEUED">Queued</span>
+                    <span class="filter-pill" data-status="RUNNING">Running</span>
+                    <span class="filter-pill" data-status="SUCCESS">Success</span>
+                    <span class="filter-pill" data-status="RETRYING">Retrying</span>
+                    <span class="filter-pill" data-status="DEAD">Dead</span>
+                </div>
+            </div>
+
+            <div class="card" style="padding: 0;">
+                <table class="data-table" id="jobs-table">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                        <th>Retries</th>
+                        <th>Created</th>
+                    </tr>
+                    </thead>
+                    <tbody id="jobs-table-body"></tbody>
+                </table>
+                <div id="empty-state" class="empty-state" style="display:none;">
+                    <div class="empty-state-title">No jobs match this filter</div>
+                    <div class="empty-state-sub">Submit a job above or change the filter.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/jobs.js}"></script>
+</body>
+</html>

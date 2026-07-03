@@ -1,0 +1,116 @@
+SEND_EMAIL
+{"to":"kunalcodes123@gmail.com","subject":"Test 1","body":"Hello from Job Platform!"}
+{"to":"kunalcodes123@gmail.com","subject":"Weekly Report Ready","body":"Your weekly performance report has been generated and is ready for review."}
+{"to":"kunalcodes123@gmail.com","subject":"Alert: High Queue Depth","body":"Queue depth exceeded 100 jobs. Please investigate."}
+{"to":"kunalcodes123@gmail.com","subject":"Job Platform Notification","body":"Your scheduled data export has completed successfully."}
+{"to":"kunalcodes123@gmail.com","subject":"Welcome to JobPlatform","body":"Your account has been activated. You can now submit jobs via the API."}
+
+DISCORD_ALERT
+{"webhookUrl":"YOUR_WEBHOOK_URL","message":"System alert: Job Platform is running smoothly."}
+{"webhookUrl":"YOUR_WEBHOOK_URL","message":"High priority job queue is empty - all critical jobs processed."}
+{"webhookUrl":"YOUR_WEBHOOK_URL","message":"Warning: 3 jobs failed in the last 10 minutes. Check DLQ."}
+{"webhookUrl":"YOUR_WEBHOOK_URL","message":"Daily report generation completed successfully."}
+{"webhookUrl":"YOUR_WEBHOOK_URL","message":"New tenant registered: TestCorp. API key has been generated."}
+
+QR_CODE_GENERATOR
+json{"content":"https://github.com","size":300}
+json{"content":"https://linkedin.com/in/your-profile","size":400}
+json{"content":"Hello from Distributed Job Platform!","size":250}
+json{"content":"https://localhost:8080/dashboard","size":350}
+json{"content":"CONTACT:Kunal Yadav:kunalcodes123@gmail.com","size":400}
+
+FILE_COMPRESSION
+json{"sourcePath":"C:/jobplatform/storage"}
+json{"sourcePath":"C:/jobplatform/storage/testImage.jpeg"}
+json{"sourcePath":"C:/jobplatform/storage/test.csv"}
+json{"sourcePath":"C:/jobplatform/storage/test.pdf"}
+json{"sourcePath":"C:/Projects/DistributedJobPlatform/src/main/resources/static/css"}
+
+DATA_EXPORT
+json{"entity":"JOBS"}
+json{"entity":"JOBS"}
+json{"entity":"JOBS"}
+json{"entity":"JOBS"}
+json{"entity":"JOBS"}
+Note: currently only JOBS entity is supported — each export reflects the current state of your jobs table at that moment, so running 5 at different times gives genuinely different output.
+
+DATABASE_CLEANUP
+json{"olderThanDays":30}
+json{"olderThanDays":60}
+json{"olderThanDays":90}
+json{"olderThanDays":7}
+json{"olderThanDays":1}
+Note: use higher values (30+) during a demo to avoid accidentally wiping recent audit trail data.
+
+THUMBNAIL_GENERATOR
+json{"sourceImagePath":"C:/jobplatform/storage/testImage.jpeg","width":150,"height":150}
+json{"sourceImagePath":"C:/jobplatform/storage/testImage.jpeg","width":64,"height":64}
+json{"sourceImagePath":"C:/jobplatform/storage/testImage.jpeg","width":200,"height":200}
+json{"sourceImagePath":"C:/jobplatform/storage/testImage.jpeg","width":100,"height":100}
+json{"sourceImagePath":"C:/jobplatform/storage/testImage.jpeg","width":300,"height":300}
+
+IMAGE_PROCESSING
+json{"imagePath":"C:/jobplatform/storage/testImage.jpeg","operations":["RESIZE"],"width":800,"height":600}
+json{"imagePath":"C:/jobplatform/storage/testImage.jpeg","operations":["COMPRESS"],"quality":0.5}
+json{"imagePath":"C:/jobplatform/storage/testImage.jpeg","operations":["GRAYSCALE"]}
+json{"imagePath":"C:/jobplatform/storage/testImage.jpeg","operations":["RESIZE","COMPRESS"],"width":640,"height":480,"quality":0.7}
+json{"imagePath":"C:/jobplatform/storage/testImage.jpeg","operations":["RESIZE","COMPRESS","GRAYSCALE"],"width":400,"height":300,"quality":0.6}
+
+EXCEL_REPORT_GENERATOR
+json{}
+json{}
+json{}
+json{}
+json{}
+Note: empty payload is correct — this executor always reports on the full jobs table automatically.
+
+CSV_DATA_IMPORT
+json{"filePath":"C:/jobplatform/storage/test.csv","expectedColumns":3}
+json{"filePath":"C:/jobplatform/storage/test.csv"}
+json{"filePath":"C:/jobplatform/storage/test.csv","expectedColumns":3}
+json{"filePath":"C:/jobplatform/storage/test.csv","expectedColumns":2}
+json{"filePath":"C:/jobplatform/storage/test.csv","expectedColumns":4}
+Note: the last two use intentionally wrong column counts to demo the skip/validation behavior.
+
+JSON_TO_EXCEL_CONVERTER
+json{"data":[{"name":"Alice","role":"Backend Dev","experience":3},{"name":"Bob","role":"Frontend Dev","experience":2},{"name":"Charlie","role":"DevOps","experience":5}]}
+json{"data":[{"product":"Laptop","price":75000,"stock":50},{"product":"Phone","price":25000,"stock":120},{"product":"Tablet","price":35000,"stock":80}]}
+json{"data":[{"country":"India","capital":"New Delhi","population":"1.4B"},{"country":"USA","capital":"Washington DC","population":"330M"},{"country":"Japan","capital":"Tokyo","population":"125M"}]}
+json{"data":[{"jobType":"SEND_EMAIL","successRate":"95%","avgTime":"2100ms"},{"jobType":"QR_CODE_GENERATOR","successRate":"100%","avgTime":"150ms"},{"jobType":"WEB_SCRAPER","successRate":"90%","avgTime":"1800ms"}]}
+json{"data":[{"student":"Kunal","subject":"Distributed Systems","marks":92},{"student":"Alice","subject":"Distributed Systems","marks":88},{"student":"Bob","subject":"Distributed Systems","marks":76}]}
+
+WEB_SCRAPER
+json{"url":"https://en.wikipedia.org/wiki/Circuit_breaker_design_pattern"}
+json{"url":"https://en.wikipedia.org/wiki/RabbitMQ"}
+json{"url":"https://en.wikipedia.org/wiki/Redis"}
+json{"url":"https://en.wikipedia.org/wiki/Apache_Kafka"}
+json{"url":"https://en.wikipedia.org/wiki/Spring_Framework"}
+
+HEALTH_CHECK_MONITOR
+json{"urls":["https://github.com","https://google.com"]}
+json{"urls":["https://stackoverflow.com","https://this-fake-domain-xyz123.com"]}
+json{"urls":["https://wikipedia.org","https://reddit.com","https://fake-site-abc.io"]}
+json{"urls":["https://github.com","https://npmjs.com","https://pypi.org"]}
+json{"urls":["https://google.com","https://fake1.io","https://fake2.io"],"alertWebhookUrl":"YOUR_WEBHOOK_URL"}
+
+web hook url is : https://discord.com/api/webhooks/1518930478575648809/E_cpBzYPH-X-047Xnt4uQMtuVRB4--X--_C1CkS84PCyzTcSka9zWaTZzaXyg0HBJdJW
+
+PDF_INSIGHT_EXTRACTION
+json{"pdfPath":"C:/jobplatform/storage/test.pdf"}
+json{"pdfPath":"C:/jobplatform/storage/test.pdf"}
+json{"pdfPath":"C:/jobplatform/storage/test.pdf"}
+json{"pdfPath":"C:/jobplatform/storage/test.pdf"}
+json{"pdfPath":"C:/jobplatform/storage/test.pdf"}
+Note: try different PDFs to get different summaries — download any Wikipedia article as PDF, or use any textbook/notes you have.
+
+TEXT_SUMMARIZER
+Text version:
+json{"text":"Spring Boot is an open-source Java-based framework used to create microservices. It is developed by Pivotal Team and is used to build stand-alone and production-ready Spring applications. Spring Boot provides various default configurations to build Spring-powered framework."}
+json{"text":"RabbitMQ is an open-source message broker software that originally implemented the Advanced Message Queuing Protocol and has since been extended with a plug-in architecture to support Streaming Text Oriented Messaging Protocol, MQ Telemetry Transport, and other protocols."}
+json{"text":"Redis is an in-memory data structure store used as a distributed, in-memory key-value database, cache and message broker, with optional durability. Redis supports different kinds of abstract data structures, such as strings, lists, maps, sets, sorted sets, HyperLogLogs, bitmaps, streams, and spatial indices."}
+URL version:
+json{"url":"https://en.wikipedia.org/wiki/Microservices"}
+json{"url":"https://en.wikipedia.org/wiki/Distributed_computing"}
+
+
+Replace YOUR_WEBHOOK_URL in the Discord and Health Check payloads with your actual Discord webhook URL from earlier in the project.

@@ -1,0 +1,94 @@
+.tenant-card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.tenant-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  cursor: pointer;
+}
+
+.tenant-card-top:hover {
+  background: var(--surface-raised);
+}
+
+.tenant-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.tenant-email {
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.tenant-card-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tenant-card-meta {
+  display: flex;
+  gap: 22px;
+  padding: 0 18px 14px 18px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.tenant-keys {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.tenant-keys.expanded {
+  max-height: 400px;
+}
+
+.tenant-keys-inner {
+  padding: 16px 18px;
+}
+
+.api-key-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.api-key-label {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.api-key-value {
+  font-size: 12px;
+  color: var(--accent-bright);
+}
+
+.new-key-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.create-tenant-form {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.create-tenant-form .form-input {
+  max-width: 260px;
+}

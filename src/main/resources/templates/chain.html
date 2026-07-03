@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Chains · JobPlatform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/jobs.css}">
+    <link rel="stylesheet" th:href="@{/css/chain.css}">
+    <script th:src="@{/js/utils.js}"></script>
+</head>
+<body>
+
+<div class="app-shell">
+    <div th:replace="~{layout :: sidebar('chain')}"></div>
+
+    <div class="main-column">
+        <div th:replace="~{layout :: topbar('Job Chains')}"></div>
+
+        <div class="main-content">
+
+            <div class="card" style="margin-bottom:20px;">
+                <div class="card-title">Build a Workflow</div>
+
+                <div class="chain-name-row">
+                    <input type="text" id="chain-name-input" class="form-input" placeholder="Chain name (e.g. Scrape and Summarize)">
+                </div>
+
+                <div id="steps-builder"></div>
+
+                <button id="add-step-btn" class="btn btn-sm" style="margin-top:8px;">+ Add Step</button>
+
+                <div style="margin-top:16px; display:flex; align-items:center; gap:12px;">
+                    <button id="submit-chain-btn" class="btn btn-primary">Submit Chain</button>
+                    <div id="chain-submit-result" class="quick-submit-result" style="margin-top:0;"></div>
+                </div>
+
+                <div class="text-dim" style="font-size:11.5px; margin-top:14px; line-height:1.6;">
+                    Tip: use <span class="mono">{{previousResult.resultData}}</span> in a step's payload to feed the previous step's output into it.
+                </div>
+            </div>
+
+            <div class="card-title" style="margin-bottom:0;">Recent Chains (this session)</div>
+            <div id="recent-chains" style="margin-top:10px;"></div>
+
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/chain.js}"></script>
+</body>
+</html>
